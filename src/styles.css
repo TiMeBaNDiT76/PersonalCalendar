@@ -1163,6 +1163,21 @@ button.today-label:hover {
   }
 }
 
+/* ---------- Responsiv: Desktop (≥ 1024px): 2 Reihen à 6 Monate ---------- */
+@media (min-width: 1024px) {
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    overflow-x: visible;
+  }
+
+  .month {
+    min-width: 0;
+    flex: none;
+  }
+}
+
 /* ---------- Responsiv: Handy (< 640px): 2 Spalten, Touch-freundlich ---------- */
 @media (max-width: 639px) {
   body {
