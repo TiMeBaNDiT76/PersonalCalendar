@@ -108,6 +108,7 @@ function CalendarApp() {
         onManageTypes={() => setTypesOpen(true)}
         onHolidays={() => setHolidaysOpen(true)}
         onJsonData={() => setJsonOpen(true)}
+        onPdfExport={() => window.print()}
         onLogout={logout}
         onToday={handleToday}
         syncStatus={syncStatus}
