@@ -1500,94 +1500,108 @@ button.today-label:hover {
   }
 }
 
-/* ---------- Druck (A3 quer) ---------- */
+/* ---------- Druck/PDF-Export: 6 Monate pro DIN-A4-Seite (quer) ---------- */
+
+/* Die Druckseiten existieren nur im Druck – am Bildschirm unsichtbar. */
+.print-sheet {
+  display: none;
+}
+
 @media print {
   body {
     background: #fff;
     font-size: 10px;
   }
 
-  .month-page {
-    display: contents !important;
-  }
-
-  .year-block:not(.active) {
-    display: none !important;
-  }
-
-  .month-pager {
-    display: none !important;
-  }
-
-  .topbar {
-    margin: 0 0 6px;
-    padding: 6px 8px;
-    box-shadow: none;
-    border: 1px solid #ccc;
-    gap: 8px;
-  }
-
-  .topbar .btn,
-  .topbar .menu-toggle,
-  .topbar .header-actions,
-  .lang-switch,
+  /* Nur die Export-Seiten zeigen: Kopfzeile, Live-Raster, Legende,
+     Pager, FAB, Popover und Dialoge komplett ausblenden. */
+  .topbar,
+  .year-grid,
+  .legend,
+  .month-pager,
   .fab,
   .day-popover,
   .overlay {
     display: none !important;
   }
 
-  .year-grid {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
-    padding: 0;
-    overflow: visible;
-    scroll-snap-type: none;
+  .print-sheet {
+    display: block;
+    /* Farben (Terminbalken, Namensfarben) exakt drucken */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
-  .month {
+  .print-page {
+    break-inside: avoid;
+  }
+
+  /* Genau 2 Seiten: Umbruch nur zwischen den Seiten */
+  .print-page + .print-page {
+    break-before: page;
+  }
+
+  .print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .print-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .print-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: center;
+    font-size: 9px;
+  }
+
+  .print-legend .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    align-items: start;
+  }
+
+  .print-grid .month {
     min-width: 0;
     flex: none;
     box-shadow: none;
     border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 7px 5px 8px;
     break-inside: avoid;
   }
 
-  .day-row {
-    height: 15px;
+  .print-grid .month-name {
+    font-size: 10px;
+    padding-bottom: 4px;
+  }
+
+  .print-grid .day-row {
+    height: 17px;
+    font-size: 10px;
+  }
+
+  .print-grid .ename {
     font-size: 9px;
   }
 
-  .ename {
-    font-size: 8px;
-  }
-
-  .legend {
-    position: static;
-    box-shadow: none;
-    border: 1px solid #ccc;
-    margin: 8px 0 0;
-    padding: 6px 10px;
-  }
-
-  /* Im Druck immer ausgeklappt, Schalter aus */
-  .legend-toggle {
-    display: none !important;
-  }
-
-  .legend.collapsed {
-    max-width: none !important;
-    padding: 6px 10px !important;
-    border-radius: 12px !important;
-  }
-
-  .legend.collapsed .legend-content {
-    display: flex !important;
-  }
-
   @page {
-    size: A3 landscape;
+    size: A4 landscape;
     margin: 8mm;
   }
 }

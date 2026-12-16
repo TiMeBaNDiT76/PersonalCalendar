@@ -14,6 +14,7 @@ interface Props {
   onManageTypes?: () => void;
   onHolidays?: () => void;
   onJsonData?: () => void;
+  onPdfExport?: () => void;
   onLogout?: () => void;
   onToday?: () => void;
   syncStatus?: SyncStatus;
@@ -28,6 +29,7 @@ export default function Header({
   onManageTypes,
   onHolidays,
   onJsonData,
+  onPdfExport,
   onLogout,
   onToday,
   syncStatus = 'disabled',
@@ -174,6 +176,17 @@ export default function Header({
           }}
         >
           {t('jsonData')}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          title={t('pdfHint')}
+          onClick={() => {
+            closeMenu();
+            onPdfExport?.();
+          }}
+        >
+          {t('pdfExport')}
         </button>
         <button
           type="button"
