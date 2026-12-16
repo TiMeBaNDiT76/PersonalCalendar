@@ -7,6 +7,7 @@ import HolidaysDialog from './components/HolidaysDialog';
 import JsonDialog from './components/JsonDialog';
 import Legend from './components/Legend';
 import MonthGrid from './components/MonthGrid';
+import PrintCalendar from './components/PrintCalendar';
 import SyncDialog from './components/SyncDialog';
 import TypesDialog from './components/TypesDialog';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
@@ -131,6 +132,9 @@ function CalendarApp() {
         onEntryClick={(id) => setEntryDlg({ entryId: id, date: null })}
       />
       <Legend types={view.types} onTypeClick={() => setTypesOpen(true)} />
+
+      {/* Nur im Druck sichtbar: 6 Monate pro A4-Seite */}
+      <PrintCalendar data={view} year={year} />
 
       {entryDlg && (
         <EntryDialog
